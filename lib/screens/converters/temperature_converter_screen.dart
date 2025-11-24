@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class TemperatureConverterScreen extends StatefulWidget {
   const TemperatureConverterScreen({super.key});
@@ -169,6 +170,22 @@ class _TemperatureConverterScreenState extends State<TemperatureConverterScreen>
                           ),
                         ),
                         const SizedBox(width: 8),
+                        IconButton(
+                          icon: const Icon(Icons.copy),
+                          tooltip: 'Copiar resultado',
+                          onPressed: () {
+                            if (_toController.text.isNotEmpty) {
+                              Clipboard.setData(ClipboardData(text: _toController.text));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Copiado al portapapeles'),
+                                  duration: Duration(seconds: 2),
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                        const SizedBox(width: 8),
                         SizedBox(
                           width: 150,
                           child: DropdownButton<String>(
@@ -200,5 +217,6 @@ class _TemperatureConverterScreenState extends State<TemperatureConverterScreen>
     );
   }
 }
+
 
 

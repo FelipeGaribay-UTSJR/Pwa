@@ -1,19 +1,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
@@ -34,30 +21,38 @@
   
   <title>Conversor Multiherramienta</title>
   <link rel="stylesheet" href="styles.css">
+  
   <script>
     // The value below is injected by flutter build, do not touch.
     var serviceWorkerVersion = null;
-  </script>
-  <!-- This script adds the flutter initialization JS code -->
-  <script src="flutter.js" defer></script>
-</head>
-<body>
-  <script>
+    
+    // Load Flutter app - works with or without flutter.js
     window.addEventListener('load', function(ev) {
-      // Download main.dart.js
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
-        },
-        onEntrypointLoaded: function(engineInitializer) {
-          engineInitializer.initializeEngine().then(function(appRunner) {
-            appRunner.runApp();
-          });
-        }
-      });
+      // Try modern Flutter loader first (if flutter.js exists)
+      if (typeof _flutter !== 'undefined' && _flutter.loader) {
+        _flutter.loader.loadEntrypoint({
+          serviceWorker: {
+            serviceWorkerVersion: serviceWorkerVersion,
+          },
+          onEntrypointLoaded: function(engineInitializer) {
+            engineInitializer.initializeEngine().then(function(appRunner) {
+              appRunner.runApp();
+            });
+          }
+        });
+      } else {
+        // Fallback: load main.dart.js directly (auto-initializes)
+        var script = document.createElement('script');
+        script.src = 'main.dart.js';
+        script.type = 'application/javascript';
+        document.body.appendChild(script);
+      }
     });
   </script>
-
+  <!-- Load flutter.js if it exists, but don't fail if it doesn't -->
+  <script src="flutter.js" defer onerror="console.log('flutter.js not found, using direct load')"></script>
+</head>
+<body>
   <!-- Install prompt container -->
   <div id="installPrompt" class="install-prompt" style="display: none;">
     <p>¿Instalar Conversor Multiherramienta?</p>
@@ -73,22 +68,38 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      document.getElementById('installPrompt').style.display = 'block';
+      const installPrompt = document.getElementById('installPrompt');
+      if (installPrompt) {
+        installPrompt.style.display = 'block';
+      }
     });
 
-    document.getElementById('installButton').addEventListener('click', async () => {
-      document.getElementById('installPrompt').style.display = 'none';
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      console.log(`User response: ${outcome}`);
-      deferredPrompt = null;
-    });
-
-    document.getElementById('dismissButton').addEventListener('click', () => {
-      document.getElementById('installPrompt').style.display = 'none';
-    });
+    const installButton = document.getElementById('installButton');
+    const dismissButton = document.getElementById('dismissButton');
+    
+    if (installButton) {
+      installButton.addEventListener('click', async () => {
+        const installPrompt = document.getElementById('installPrompt');
+        if (installPrompt) {
+          installPrompt.style.display = 'none';
+        }
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          console.log(`User response: ${outcome}`);
+          deferredPrompt = null;
+        }
+      });
+    }
+    
+    if (dismissButton) {
+      dismissButton.addEventListener('click', () => {
+        const installPrompt = document.getElementById('installPrompt');
+        if (installPrompt) {
+          installPrompt.style.display = 'none';
+        }
+      });
+    }
   </script>
 </body>
 </html>
-
-

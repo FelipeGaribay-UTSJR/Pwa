@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:multi_converter_pwa/models/converter_models.dart';
 
 class UnitConverterScreen extends StatefulWidget {
@@ -12,8 +13,8 @@ class _UnitConverterScreenState extends State<UnitConverterScreen> {
   final TextEditingController _fromController = TextEditingController();
   final TextEditingController _toController = TextEditingController();
   
-  String _fromUnit = 'metros';
-  String _toUnit = 'kilómetros';
+  String _fromUnit = 'metro';
+  String _toUnit = 'kilómetro';
   Category _selectedCategory = Category.length;
 
   final Map<Category, Map<String, double>> _conversionFactors = {
@@ -199,6 +200,22 @@ class _UnitConverterScreenState extends State<UnitConverterScreen> {
                               filled: true,
                             ),
                           ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          icon: const Icon(Icons.copy),
+                          tooltip: 'Copiar resultado',
+                          onPressed: () {
+                            if (_toController.text.isNotEmpty) {
+                              Clipboard.setData(ClipboardData(text: _toController.text));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Copiado al portapapeles'),
+                                  duration: Duration(seconds: 2),
+                                ),
+                              );
+                            }
+                          },
                         ),
                         const SizedBox(width: 8),
                         SizedBox(

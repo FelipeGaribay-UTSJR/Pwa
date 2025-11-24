@@ -31,6 +31,9 @@ dependencies:
   # HTTP
   http: ^1.1.2
   
+  # Internationalization
+  intl: ^0.18.1
+  
   # Icons
   font_awesome_flutter: ^10.6.0
 
@@ -42,8 +45,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   
-  assets:
-    - assets/icons/
-    - assets/data/
+  # Uncomment if you need to add assets in the future
+  # assets:
+  #   - assets/icons/
+  #   - assets/data/
 
 

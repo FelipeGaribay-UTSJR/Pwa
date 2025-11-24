@@ -4,6 +4,8 @@ import 'package:multi_converter_pwa/screens/converters/unit_converter_screen.dar
 import 'package:multi_converter_pwa/screens/converters/currency_converter_screen.dart';
 import 'package:multi_converter_pwa/screens/converters/format_converter_screen.dart';
 import 'package:multi_converter_pwa/screens/converters/temperature_converter_screen.dart';
+import 'package:multi_converter_pwa/screens/phrase_translator_screen.dart';
+import 'package:multi_converter_pwa/screens/weather_screen.dart';
 
 class ConverterCard extends StatelessWidget {
   final IconData icon;
@@ -58,6 +60,12 @@ class ConverterCard extends StatelessWidget {
         break;
       case ConverterType.temperature:
         destination = const TemperatureConverterScreen();
+        break;
+      case ConverterType.translator:
+        destination = const PhraseTranslatorScreen();
+        break;
+      case ConverterType.weather:
+        destination = const WeatherScreen();
         break;
     }
 

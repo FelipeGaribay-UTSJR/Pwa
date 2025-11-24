@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:multi_converter_pwa/services/local_storage_service.dart';
 import 'package:multi_converter_pwa/models/converter_models.dart';
 
@@ -100,27 +101,6 @@ class _CurrencyConverterScreenState extends State<CurrencyConverterScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Info banner
-            Card(
-              color: Colors.blue.shade50,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(
-                  children: const [
-                    Icon(Icons.info_outline, color: Colors.blue),
-                    SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        'Modo offline activo - Tasas de cambio pre-cargadas',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-            
             // From input
             Card(
               child: Padding(
@@ -212,6 +192,22 @@ class _CurrencyConverterScreenState extends State<CurrencyConverterScreen> {
                           ),
                         ),
                         const SizedBox(width: 8),
+                        IconButton(
+                          icon: const Icon(Icons.copy),
+                          tooltip: 'Copiar resultado',
+                          onPressed: () {
+                            if (_toController.text.isNotEmpty) {
+                              Clipboard.setData(ClipboardData(text: _toController.text));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Copiado al portapapeles'),
+                                  duration: Duration(seconds: 2),
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                        const SizedBox(width: 8),
                         SizedBox(
                           width: 120,
                           child: DropdownButton<String>(
@@ -243,12 +239,15 @@ class _CurrencyConverterScreenState extends State<CurrencyConverterScreen> {
             
             // Rate info
             Card(
-              color: Colors.grey.shade100,
+              color: Theme.of(context).colorScheme.surfaceVariant,
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
                   'Tasa: 1 $_fromCurrency = ${(_currencies[_toCurrency]!.rate / _currencies[_fromCurrency]!.rate).toStringAsFixed(4)} $_toCurrency',
-                  style: const TextStyle(fontSize: 12),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -259,5 +258,6 @@ class _CurrencyConverterScreenState extends State<CurrencyConverterScreen> {
     );
   }
 }
+
 
 

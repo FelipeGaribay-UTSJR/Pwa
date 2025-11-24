@@ -106,3 +106,9 @@ La aplicación incluye datos pre-cargados para funcionar sin conexión:
 Este proyecto es de código abierto.
 
 
+
+
+
+
+
+
