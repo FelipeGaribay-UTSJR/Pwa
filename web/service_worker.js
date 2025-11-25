@@ -47,7 +47,7 @@ self.addEventListener('activate', (event) => {
 // Fetch event - serve from cache, fallback to network
 self.addEventListener('fetch', (event) => {
   console.log('[Service Worker] Fetching:', event.request.url);
-  
+
   event.respondWith(
     caches.match(event.request).then((response) => {
       // Return cached version or fetch from network

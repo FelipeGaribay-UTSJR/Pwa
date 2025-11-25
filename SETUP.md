@@ -196,8 +196,3 @@ Para preguntas o problemas, crea un issue en el repositorio.
 
 
 
-
-
-
-
-

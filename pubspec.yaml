@@ -1,3 +1,4 @@
+
 name: multi_converter_pwa
 description: A Progressive Web App for multi-tool unit, currency and format conversions
 publish_to: 'none'
@@ -45,9 +46,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   
-  # Uncomment if you need to add assets in the future
-  # assets:
-  #   - assets/icons/
-  #   - assets/data/
-
-
+  assets:
+    - assets/icons/
+    - assets/data/

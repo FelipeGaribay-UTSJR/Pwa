@@ -202,8 +202,3 @@ Convierte entre escalas de temperatura:
 
 
 
-
-
-
-
-

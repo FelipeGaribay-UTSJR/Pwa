@@ -22,8 +22,6 @@ class _HomeScreenState extends State<HomeScreen> {
     const SettingsScreen(),
   ];
 
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -144,96 +142,6 @@ class TrendsScreen extends StatelessWidget {
         const SizedBox(height: 16),
         
         // Line Chart - Currency Trends
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(Icons.show_chart, color: colorScheme.primary),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'Dólar vs Euro (Últimos 7 días)',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  height: 200,
-                  child: _CurrencyLineChart(),
-                ),
-                const SizedBox(height: 8),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    _ChartLegend(color: Colors.blue, label: 'USD/EUR'),
-                    SizedBox(width: 16),
-                    _ChartLegend(color: Colors.green, label: 'USD/MXN'),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        
-        // Bar Chart - Popular Conversions
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(Icons.bar_chart, color: colorScheme.primary),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'Conversiones Más Populares',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  height: 200,
-                  child: _PopularConversionsBarChart(),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        
-        // Area Chart - Usage Statistics
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(Icons.area_chart, color: colorScheme.primary),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'Uso de Convertidores (Esta Semana)',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  height: 200,
-                  child: _UsageAreaChart(),
-                ),
-              ],
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -284,6 +192,16 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 8),
+              // Offline Mode Switch (Merged from Incoming)
+              ListTile(
+                leading: const Icon(Icons.cloud_off),
+                title: const Text('Modo Offline'),
+                subtitle: const Text('Usar sin conexión a internet'),
+                trailing: Switch(
+                  value: false, // TODO: Connect to a provider
+                  onChanged: (value) {},
+                ),
+              ),
             ],
           ),
         ),
@@ -748,4 +666,3 @@ class _ChartLegend extends StatelessWidget {
     );
   }
 }
-

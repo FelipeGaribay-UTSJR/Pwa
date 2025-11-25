@@ -13,7 +13,6 @@ void main() async {
   
   // Initialize Date Formatting
   await initializeDateFormatting('es', null);
-  
   // Initialize Firebase
   try {
     await FirebaseService.initializeFirebase();
@@ -36,7 +35,6 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeProvider);
-    
     return MaterialApp(
       title: 'Conversor Multiherramienta',
       debugShowCheckedModeBanner: false,
@@ -71,5 +69,4 @@ class MyApp extends ConsumerWidget {
     );
   }
 }
-
 
